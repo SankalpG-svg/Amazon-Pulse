@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Amazon Pulse — AI-powered 10-minute grocery delivery" />
+  <title>Amazon Pulse — Fresh Delivery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header id="header">
+    <div class="header-top">
+      <a class="logo" href="#">
+        <div class="logo-text">a<span>m</span>azon</div>
+        <div class="logo-fresh">pulse</div>
+      </a>
+      <button class="location-btn" id="location-btn">
+        <span class="location-top">Deliver to</span>
+        <span class="location-bottom"><span class="location-icon">📍</span> Bengaluru 560001</span>
+      </button>
+      <div class="search-bar">
+        <select class="search-category" id="search-category-select">
+          <option>All</option>
+          <option>Grocery</option>
+          <option>Health</option>
+          <option>Baby</option>
+        </select>
+        <input class="search-input" id="main-search" type="search" placeholder="Search Amazon Pulse" />
+        <button class="search-btn" id="search-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" stroke="#131921" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          </svg>
+        </button>
+      </div>
+      <div class="header-controls">
+        <button class="cart-btn" id="cart-btn" aria-label="Open cart">
+          <span class="cart-icon">🛒</span>
+          <span class="cart-count" id="cart-count">0</span>
+          <span class="cart-label">Cart</span>
+        </button>
+      </div>
+    </div>
+    <nav class="header-subnav" id="header-subnav"></nav>
+  </header>
+
+  <div class="api-status" id="api-status">
+    <div class="api-dot loading" id="api-dot"></div>
+    <span id="api-status-text">Connecting...</span>
+  </div>
+
+  <div class="page-layout">
+    <main class="main-content">
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="hero-badge">🟢 Live · Bengaluru</div>
+          <h1 class="hero-headline">Groceries delivered in<br><em>under 10 minutes</em></h1>
+          <p class="hero-sub">Fresh produce, daily staples, and household essentials — powered by AI prediction so you never run out.</p>
+          <div class="hero-cta-row">
+            <button class="hero-cta primary" id="hero-shop-btn">Shop Now</button>
+            <button class="hero-cta secondary" id="hero-goal-btn">✨ Shop by Goal</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="category-section" id="categories">
+        <div class="section-label">📦 Browse by Category</div>
+        <div class="category-grid" id="cat-grid"></div>
+      </section>
+
+      <section class="products-section" id="products-section">
+        <div class="products-header">
+          <div>
+            <div class="section-title" id="products-title">Fresh Picks for You</div>
+            <div class="products-count" id="products-count"></div>
+          </div>
+          <select class="sort-select" id="sort-select">
+            <option value="default">Sort: Recommended</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="eta">Fastest Delivery</option>
+          </select>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+      </section>
+
+      <section class="intent-section" id="intent-section">
+        <div class="section-title">✨ Shop by Goal</div>
+        <div class="section-subtitle">Tell us what you're planning — we'll build the cart for you</div>
+        <div class="intent-controls">
+          <label class="control-label">
+            Delivery window
+            <select id="delivery-window" class="control-select">
+              <option value="30">30 min</option>
+              <option value="60" selected>60 min</option>
+              <option value="90">90 min</option>
+              <option value="120">2 hours</option>
+            </select>
+          </label>
+          <label class="control-label">
+            Budget cap (₹)
+            <input id="budget-input" class="control-input" type="number" min="100" step="50" placeholder="Optional" />
+          </label>
+        </div>
+        <div class="nlp-bar">
+          <input class="nlp-input" id="nlp-text" type="text" placeholder="e.g. need stuff for a birthday party tonight…" />
+          <button class="nlp-btn" id="nlp-btn">✦ Detect</button>
+        </div>
+        <div class="extracted-slots" id="extracted-slots"></div>
+        <div class="goal-chips" id="goal-chips"></div>
+        <div class="goal-result" id="goal-result">
+          <div class="goal-result-header">
+            <div>
+              <div class="goal-result-title" id="goal-result-title"></div>
+              <div class="goal-fulfillment" id="goal-fulfillment"></div>
+            </div>
+            <div class="confidence-badge" id="goal-confidence"></div>
+          </div>
+          <div class="goal-items-grid" id="goal-items-grid"></div>
+          <button class="goal-add-all" id="goal-add-all-btn">
+            🛒 Add All to Cart — <span id="goal-total-price"></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="frictionless-section" id="frictionless-section">
+        <div class="section-title">⚡ 1-Tap Reorder</div>
+        <div class="section-subtitle">Your usual items, predicted and ready</div>
+        <div class="user-tabs" id="frictionless-user-tabs"></div>
+        <div class="frictionless-grid" id="frictionless-grid"></div>
+      </section>
+
+      <section class="deal-zone" id="deal-zone">
+        <div class="deal-header">
+          <div class="deal-title">🔥 <span>Deal Zone</span> — Combo Packs</div>
+          <div class="deal-timer">Ends in <span class="timer-digits" id="deal-timer">03:42:17</span></div>
+        </div>
+        <div class="deal-grid" id="deal-grid"></div>
+      </section>
+
+      <section class="predictor-section" id="predictor-section">
+        <div class="predictor-header">
+          <span class="predictor-icon">🔔</span>
+          <div>
+            <div class="section-title">Running Low Reminders</div>
+            <div class="section-subtitle">AI-powered predictions based on your buying cadence</div>
+          </div>
+        </div>
+        <div class="predictor-user-selector" id="predictor-user-selector"></div>
+        <div class="predictor-alerts" id="predictor-alerts"></div>
+      </section>
+
+      <footer class="footer">
+        <button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</button>
+        <div class="footer-bottom">
+          <div class="footer-logo">a<span>m</span>azon <span class="pulse-accent">pulse</span></div>
+          <div class="footer-legal">© 2025 Amazon Pulse Demo · Intent Engine · Frictionless Checkout · Stockout Predictor</div>
+        </div>
+      </footer>
+    </main>
+
+    <aside class="cart-sidebar" id="cart-sidebar">
+      <div class="cart-sidebar-header">
+        <div class="cart-sidebar-title">Your Cart <span id="clear-cart-btn">Clear</span></div>
+      </div>
+      <div class="sidebar-eta-wrap">
+        <div class="delivery-eta-badge" id="sidebar-eta" style="display:none">
+          <span>⚡</span><span id="sidebar-eta-text">Estimated delivery</span>
+        </div>
+      </div>
+      <div class="cart-empty" id="cart-empty-state">
+        <div class="cart-empty-icon">🛒</div>
+        <p>Your cart is empty.<br>Add items to get started!</p>
+      </div>
+      <div class="cart-items-list" id="cart-items-list" style="display:none"></div>
+      <div class="cart-footer" id="cart-footer" style="display:none">
+        <div class="cart-total"><span>Subtotal</span><span id="cart-subtotal">₹0</span></div>
+        <button class="checkout-btn">Proceed to Checkout</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-overlay" id="cart-drawer-overlay"></div>
+    <div class="cart-drawer-panel">
+      <div class="drawer-header">
+        <div>Your Cart (<span id="drawer-count">0</span>)</div>
+        <button class="drawer-close" id="drawer-close">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="cart-empty" id="drawer-empty-state">
+          <div class="cart-empty-icon">🛒</div>
+          <p>Your cart is empty.</p>
+        </div>
+        <div id="drawer-items-list"></div>
+      </div>
+      <div class="drawer-footer">
+        <div class="cart-total"><span>Subtotal</span><span id="drawer-subtotal">₹0</span></div>
+        <button class="checkout-btn">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="checkout-modal" id="checkout-modal">
+    <div class="checkout-modal-overlay" id="checkout-modal-overlay"></div>
+    <div class="checkout-modal-panel">
+      <div class="drawer-header">
+        <div>Checkout</div>
+        <button class="drawer-close" id="checkout-modal-close">✕</button>
+      </div>
+      <div id="modal-cart-items" class="modal-cart-items"></div>
+      <div class="checkout-summary">
+        <div class="cart-total"><span>Order total</span><span id="modal-subtotal">₹0</span></div>
+        <p class="checkout-note">Delivering to Bengaluru 560001 · Pay on delivery</p>
+        <button class="checkout-btn primary" id="place-order-btn">Place Order</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="order-success" id="order-success">
+    <div class="order-success-card">
+      <div class="order-success-icon">✅</div>
+      <p id="order-success-text"></p>
+      <button onclick="document.getElementById('order-success').classList.remove('visible')">Got it</button>
+    </div>
+  </div>
+
+  <nav class="mobile-bottom-nav">
+    <div class="mobile-nav-items">
+      <button class="mobile-nav-item active" data-section="categories"><span>🏠</span><span>Home</span></button>
+      <button class="mobile-nav-item" data-section="intent-section"><span>✨</span><span>Goal</span></button>
+      <button class="mobile-nav-item" data-section="frictionless-section"><span>⚡</span><span>Reorder</span></button>
+      <button class="mobile-nav-item" data-section="deal-zone"><span>🔥</span><span>Deals</span></button>
+      <button class="mobile-nav-item" id="mobile-cart-btn"><span>🛒</span><span>Cart (<span id="mobile-cart-count">0</span>)</span></button>
+    </div>
+  </nav>
+
+  <div id="toast-container"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

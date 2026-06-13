@@ -1,0 +1,27 @@
+:root {
+  --navy: #131921;
+  --navy-light: #232f3e;
+  --teal-accent: #00a8a8;
+  --yellow: #ffd814;
+  --yellow-hover: #f7ca00;
+  --orange: #fe6e00;
+  --orange-btn: #fa8900;
+  --green-bg: #e8f5e9;
+  --green-cat: #c8f0c8;
+  --deal-bg: #fef0e3;
+  --deal-accent: #e47911;
+  --white: #ffffff;
+  --off-white: #f7f8f9;
+  --border: #dde3ea;
+  --text-primary: #0f1111;
+  --text-muted: #565959;
+  --star: #ff9900;
+  --red-badge: #cc0c39;
+  --shadow-card: 0 2px 12px rgba(0,0,0,.09);
+  --shadow-hover: 0 6px 24px rgba(0,0,0,.14);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+  --font: 'Inter', 'Amazon Ember', Arial, sans-serif;
+}
